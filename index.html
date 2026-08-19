@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="IMAGO VIDEO — 21 visual inspiration, photo and video platforms in one fluid launcher.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/app-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/app-icon-192.png">
+  <title>IMAGO VIDEO</title>
+  <style>
+    :root {
+      --bg:#08090c;
+      --panel:rgba(18,20,27,.72);
+      --panel-2:rgba(24,27,36,.72);
+      --line:rgba(255,255,255,.085);
+      --text:#f7f8fb;
+      --muted:#9da5b6;
+      --gold:#d9a64f;
+      --gold2:#f3cf7a;
+      --radius:24px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; background:var(--bg); }
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      overflow-x:hidden;
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      background:
+        radial-gradient(760px 480px at 12% 10%,rgba(212,157,71,.07),transparent 65%),
+        radial-gradient(880px 560px at 100% 18%,rgba(100,74,255,.08),transparent 66%),
+        linear-gradient(180deg,#090a0d 0%,#08090c 58%,#07080a 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+    body::before, body::after {
+      content:"";
+      position:fixed;
+      width:42vw;height:42vw;
+      max-width:520px;max-height:520px;
+      border-radius:50%;
+      filter:blur(90px);
+      opacity:.12;
+      pointer-events:none;
+      z-index:-1;
+      animation:orbMove 16s ease-in-out infinite alternate;
+    }
+    body::before { background:#8b6bff; top:-16vw; right:-14vw; }
+    body::after { background:#d8a64e; bottom:-20vw; left:-18vw; animation-delay:-8s; }
+    @keyframes orbMove {
+      from { transform:translate3d(-10px,-10px,0) scale(.92); }
+      to   { transform:translate3d(26px,22px,0) scale(1.08); }
+    }
+
+    .page {
+      width:min(1240px,100%);
+      margin:0 auto;
+      padding:18px 14px 52px;
+    }
+
+    .brand {
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:150px;
+      margin:0 auto 12px;
+      isolation:isolate;
+    }
+    .brand::before {
+      content:"";
+      position:absolute;
+      width:min(520px,78vw);
+      height:80px;
+      background:radial-gradient(ellipse,rgba(220,166,76,.16),transparent 68%);
+      filter:blur(24px);
+      z-index:-1;
+      animation:logoGlow 4.8s ease-in-out infinite;
+    }
+    @keyframes logoGlow {
+      0%,100% { opacity:.52; transform:scale(.94); }
+      50% { opacity:.9; transform:scale(1.05); }
+    }
+    .brand img {
+      display:block;
+      width:min(460px,82vw);
+      height:auto;
+      object-fit:contain;
+      filter:drop-shadow(0 12px 28px rgba(0,0,0,.34));
+      animation:logoIn .85s cubic-bezier(.2,.8,.2,1) both;
+      user-select:none;
+      pointer-events:none;
+    }
+    @keyframes logoIn {
+      from { opacity:0; transform:translateY(-14px) scale(.96); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .apps-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      align-items:stretch;
+      perspective:1000px;
+    }
+
+    .app-card {
+      text-decoration:none;
+      color:inherit;
+      min-width:0;
+      opacity:0;
+      transform:translateY(24px) scale(.965);
+      animation:reveal .7s cubic-bezier(.18,.78,.22,1) forwards;
+      animation-delay:var(--reveal-delay);
+      -webkit-tap-highlight-color:transparent;
+      outline:none;
+    }
+    @keyframes reveal {
+      to { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .card-float {
+      position:relative;
+      height:100%;
+      min-height:190px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:17px 13px 14px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:
+        linear-gradient(150deg,rgba(255,255,255,.074),rgba(255,255,255,.023)),
+        var(--panel);
+      box-shadow:
+        0 18px 42px rgba(0,0,0,.24),
+        inset 0 1px 0 rgba(255,255,255,.035);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      animation:cardDrift var(--drift-time) ease-in-out infinite;
+      transition:border-color .28s ease, background .28s ease, box-shadow .28s ease, transform .28s ease;
+    }
+    .card-float::before {
+      content:"";
+      position:absolute;
+      width:120px;height:120px;
+      border-radius:50%;
+      top:-74px;right:-58px;
+      background:radial-gradient(circle,rgba(227,176,85,.18),transparent 67%);
+      transition:.3s ease;
+    }
+    @keyframes cardDrift {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-5px); }
+    }
+    .app-card:nth-child(2n) .card-float { animation-delay:-2.4s; }
+    .app-card:nth-child(3n) .card-float { animation-delay:-4.1s; }
+
+    .app-card:hover .card-float,
+    .app-card:focus-visible .card-float {
+      animation-play-state:paused;
+      transform:translateY(-7px) scale(1.025);
+      border-color:rgba(239,195,111,.35);
+      background:
+        linear-gradient(145deg,rgba(237,190,104,.105),rgba(255,255,255,.032)),
+        var(--panel-2);
+      box-shadow:
+        0 24px 54px rgba(0,0,0,.33),
+        0 0 0 1px rgba(228,177,85,.08) inset;
+    }
+    .app-card:hover .card-float::before { transform:scale(1.25); opacity:1; }
+
+    .icon-shell {
+      width:68px;height:68px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(145deg,#fff,#e9ebf0);
+      box-shadow:0 10px 25px rgba(0,0,0,.28);
+      margin-bottom:12px;
+      transform:translateZ(18px);
+    }
+    .site-icon {
+      width:48px;height:48px;
+      object-fit:contain;
+      border-radius:12px;
+    }
+    .site-name {
+      max-width:100%;
+      font-weight:760;
+      font-size:15px;
+      line-height:1.2;
+      letter-spacing:-.15px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .site-desc {
+      margin-top:6px;
+      color:var(--muted);
+      font-size:10.5px;
+      line-height:1.45;
+      min-height:30px;
+    }
+    .meta {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:5px;
+      margin-top:9px;
+    }
+    .meta span {
+      font-size:8px;
+      letter-spacing:.35px;
+      color:#cbd0da;
+      padding:4px 6px;
+      border:1px solid rgba(255,255,255,.075);
+      border-radius:999px;
+      background:rgba(255,255,255,.035);
+    }
+    .open-pill {
+      margin-top:auto;
+      width:100%;
+      padding:9px 10px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#f6e1aa,#cf9842);
+      color:#15110a;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:.7px;
+      box-shadow:0 8px 18px rgba(207,152,66,.13);
+    }
+    .open-pill b { font-size:12px; }
+
+    @media (min-width:640px) {
+      .page { padding:22px 18px 58px; }
+      .brand { min-height:168px; margin-bottom:15px; }
+      .brand img { width:min(500px,64vw); }
+      .apps-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+      .card-float { min-height:202px; padding:18px 15px 15px; }
+    }
+    @media (min-width:940px) {
+      .apps-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+      .brand { min-height:176px; }
+      .brand img { width:510px; }
+    }
+    @media (min-width:1180px) {
+      .apps-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    }
+    @media (max-width:390px) {
+      .page { padding-inline:10px; }
+      .apps-grid { gap:9px; }
+      .card-float { min-height:184px; padding-inline:10px; border-radius:20px; }
+      .icon-shell { width:62px;height:62px;border-radius:18px; }
+      .site-icon { width:44px;height:44px; }
+      .site-name { font-size:14px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration:.001ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="brand" aria-label="IMAGO VIDEO">
+      <img src="assets/imago-logo-transparent.png?v=6" alt="IMAGO VIDEO">
+    </header>
+
+    <section class="apps-grid" aria-label="21 visual platforms">
+
+      <a class="app-card reveal" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.00s;--drift-time:6.20s" aria-label="Open Pinterest">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=pinterest.com&sz=128"
+                 alt="Pinterest icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Pinterest</div>
+          <div class="site-desc">Visual discovery, boards, photos & video</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>INSPIRATION</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+
+      
+      <a class="app-card reveal" href="https://www.cosmos.so/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.00s;--drift-time:6.90s" aria-label="Open Cosmos">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=cosmos.so&sz=128"
+                 alt="Cosmos icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Cosmos</div>
+          <div class="site-desc">Visual references &amp; collections</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>INSPIRATION</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://savee.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.13s;--drift-time:8.00s" aria-label="Open Savee">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=savee.com&sz=128"
+                 alt="Savee icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Savee</div>
+          <div class="site-desc">Design &amp; visual inspiration</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>INSPIRATION</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.are.na/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.26s;--drift-time:6.35s" aria-label="Open Are.na">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=are.na&sz=128"
+                 alt="Are.na icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Are.na</div>
+          <div class="site-desc">Images, videos &amp; creative channels</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>INSPIRATION</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.39s;--drift-time:7.45s" aria-label="Open Behance">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=behance.net&sz=128"
+                 alt="Behance icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Behance</div>
+          <div class="site-desc">Creative projects &amp; motion</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>DESIGN</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.52s;--drift-time:5.80s" aria-label="Open Instagram">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=instagram.com&sz=128"
+                 alt="Instagram icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Instagram</div>
+          <div class="site-desc">Photos, Reels &amp; discovery</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>SOCIAL</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.lemon8-app.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.65s;--drift-time:6.90s" aria-label="Open Lemon8">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=lemon8-app.com&sz=128"
+                 alt="Lemon8 icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Lemon8</div>
+          <div class="site-desc">Lifestyle photos &amp; video</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>SOCIAL</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.78s;--drift-time:8.00s" aria-label="Open TikTok">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=128"
+                 alt="TikTok icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">TikTok</div>
+          <div class="site-desc">Short video &amp; photo posts</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>SOCIAL</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.tumblr.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.91s;--drift-time:6.35s" aria-label="Open Tumblr">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=tumblr.com&sz=128"
+                 alt="Tumblr icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Tumblr</div>
+          <div class="site-desc">Aesthetic images, GIFs &amp; video</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>SOCIAL</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.artstation.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.00s;--drift-time:7.45s" aria-label="Open ArtStation">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=artstation.com&sz=128"
+                 alt="ArtStation icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">ArtStation</div>
+          <div class="site-desc">Cinematic, 3D &amp; concept art</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>ART</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://cara.app/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.13s;--drift-time:5.80s" aria-label="Open Cara">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=cara.app&sz=128"
+                 alt="Cara icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Cara</div>
+          <div class="site-desc">Art, illustration &amp; video</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>ART</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.vsco.co/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.26s;--drift-time:6.90s" aria-label="Open VSCO">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=vsco.co&sz=128"
+                 alt="VSCO icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">VSCO</div>
+          <div class="site-desc">Photography &amp; video</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>PHOTO</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.deviantart.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.39s;--drift-time:8.00s" aria-label="Open DeviantArt">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=deviantart.com&sz=128"
+                 alt="DeviantArt icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">DeviantArt</div>
+          <div class="site-desc">Digital art &amp; galleries</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>ART</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.flickr.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.52s;--drift-time:6.35s" aria-label="Open Flickr">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=flickr.com&sz=128"
+                 alt="Flickr icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Flickr</div>
+          <div class="site-desc">Photography &amp; video community</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>PHOTO</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.65s;--drift-time:7.45s" aria-label="Open Pexels">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=pexels.com&sz=128"
+                 alt="Pexels icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Pexels</div>
+          <div class="site-desc">Free stock photos &amp; videos</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>STOCK</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://pixabay.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.78s;--drift-time:5.80s" aria-label="Open Pixabay">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=pixabay.com&sz=128"
+                 alt="Pixabay icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Pixabay</div>
+          <div class="site-desc">Images, videos &amp; graphics</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>STOCK</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.magnific.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.91s;--drift-time:6.90s" aria-label="Open Magnific">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=magnific.com&sz=128"
+                 alt="Magnific icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Magnific</div>
+          <div class="site-desc">AI visual creative tools</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>CREATIVE</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://stock.adobe.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.00s;--drift-time:8.00s" aria-label="Open Adobe Stock">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=stock.adobe.com&sz=128"
+                 alt="Adobe Stock icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Adobe Stock</div>
+          <div class="site-desc">Professional photos &amp; footage</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>PREMIUM</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://www.shutterstock.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.13s;--drift-time:6.35s" aria-label="Open Shutterstock">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=shutterstock.com&sz=128"
+                 alt="Shutterstock icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Shutterstock</div>
+          <div class="site-desc">Stock images &amp; footage</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>PREMIUM</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://elements.envato.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.26s;--drift-time:7.45s" aria-label="Open Envato">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=elements.envato.com&sz=128"
+                 alt="Envato icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Envato</div>
+          <div class="site-desc">Photos, video &amp; templates</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>PREMIUM</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+      <a class="app-card reveal" href="https://motionarray.com/" target="_blank" rel="noopener noreferrer"
+         style="--reveal-delay:0.39s;--drift-time:5.80s" aria-label="Open Motion Array">
+        <div class="card-float">
+          <div class="icon-shell">
+            <img class="site-icon"
+                 src="https://www.google.com/s2/favicons?domain=motionarray.com&sz=128"
+                 alt="Motion Array icon"
+                 loading="lazy"
+                 onerror="this.src='assets/app-icon-192.png'">
+          </div>
+          <div class="site-name">Motion Array</div>
+          <div class="site-desc">Video, photos &amp; motion assets</div>
+          <div class="meta">
+            <span>PHOTO</span><span>VIDEO</span><span>PREMIUM</span>
+          </div>
+          <div class="open-pill">OPEN <b>↗</b></div>
+        </div>
+      </a>
+    
+    </section>
+  </main>
+
+  <script>
+    // Progressive enhancement only. The 20 cards are already in the HTML,
+    // so they stay visible even if JavaScript is unavailable.
+    document.querySelectorAll('.app-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        if (window.matchMedia('(pointer:fine)').matches) {
+          const inner = card.querySelector('.card-float');
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - .5) * 5;
+          const y = ((e.clientY - r.top) / r.height - .5) * -5;
+          inner.style.rotate = y + 'deg ' + x + 'deg';
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        const inner = card.querySelector('.card-float');
+        inner.style.rotate = '';
+      });
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js?v=6');
+          reg.update();
+        } catch (e) {}
+      });
+    }
+  </script>
+</body>
+</html>
